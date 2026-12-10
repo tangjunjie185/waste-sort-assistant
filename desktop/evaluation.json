@@ -1,0 +1,1440 @@
+{
+  "splits": {
+    "train": 80,
+    "dev": 15,
+    "test": 24,
+    "challenge": 8
+  },
+  "dev_baseline": {
+    "n": 15,
+    "correct": 12,
+    "reviews": 0,
+    "matrix": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "details": [
+      {
+        "name": "旧报刊",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 1.619,
+        "reason": ""
+      },
+      {
+        "name": "干净铝罐",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 5.02,
+        "reason": ""
+      },
+      {
+        "name": "清洁塑料饮料瓶",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 3.842,
+        "reason": ""
+      },
+      {
+        "name": "黄瓜皮",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 2.442,
+        "reason": ""
+      },
+      {
+        "name": "剩下的米饭",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 3.057,
+        "reason": ""
+      },
+      {
+        "name": "腐烂菜叶",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 5.249,
+        "reason": ""
+      },
+      {
+        "name": "废旧水银温度计",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 3.886,
+        "reason": ""
+      },
+      {
+        "name": "废油漆包装桶",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 4.238,
+        "reason": ""
+      },
+      {
+        "name": "过期止痛药片",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 4.335,
+        "reason": ""
+      },
+      {
+        "name": "一次性防护口罩",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 3.117,
+        "reason": ""
+      },
+      {
+        "name": "污染纸餐盒",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 1.672,
+        "reason": ""
+      },
+      {
+        "name": "碎陶瓷盘",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 2.393,
+        "reason": ""
+      },
+      {
+        "name": "瓶",
+        "expected": "需人工确认",
+        "prediction": "可回收物",
+        "gap": 1.696,
+        "reason": ""
+      },
+      {
+        "name": "zz635",
+        "expected": "需人工确认",
+        "prediction": "可回收物",
+        "gap": 0.0,
+        "reason": ""
+      },
+      {
+        "name": "混装",
+        "expected": "需人工确认",
+        "prediction": "可回收物",
+        "gap": 0.0,
+        "reason": ""
+      }
+    ]
+  },
+  "dev_combined": {
+    "n": 15,
+    "correct": 12,
+    "reviews": 0,
+    "matrix": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "details": [
+      {
+        "name": "旧报刊",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 2.347,
+        "reason": ""
+      },
+      {
+        "name": "干净铝罐",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 6.945,
+        "reason": ""
+      },
+      {
+        "name": "清洁塑料饮料瓶",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 6.363,
+        "reason": ""
+      },
+      {
+        "name": "黄瓜皮",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 3.197,
+        "reason": ""
+      },
+      {
+        "name": "剩下的米饭",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 3.804,
+        "reason": ""
+      },
+      {
+        "name": "腐烂菜叶",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 7.519,
+        "reason": ""
+      },
+      {
+        "name": "废旧水银温度计",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 6.016,
+        "reason": ""
+      },
+      {
+        "name": "废油漆包装桶",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 5.852,
+        "reason": ""
+      },
+      {
+        "name": "过期止痛药片",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 6.274,
+        "reason": ""
+      },
+      {
+        "name": "一次性防护口罩",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 5.009,
+        "reason": ""
+      },
+      {
+        "name": "污染纸餐盒",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 3.104,
+        "reason": ""
+      },
+      {
+        "name": "碎陶瓷盘",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 4.465,
+        "reason": ""
+      },
+      {
+        "name": "瓶",
+        "expected": "需人工确认",
+        "prediction": "可回收物",
+        "gap": 1.7,
+        "reason": ""
+      },
+      {
+        "name": "zz635",
+        "expected": "需人工确认",
+        "prediction": "可回收物",
+        "gap": 0.0,
+        "reason": ""
+      },
+      {
+        "name": "混装",
+        "expected": "需人工确认",
+        "prediction": "可回收物",
+        "gap": 0.0,
+        "reason": ""
+      }
+    ]
+  },
+  "dev_threshold_only": {
+    "n": 15,
+    "correct": 15,
+    "reviews": 3,
+    "matrix": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    ],
+    "details": [
+      {
+        "name": "旧报刊",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 2.347,
+        "reason": ""
+      },
+      {
+        "name": "干净铝罐",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 6.945,
+        "reason": ""
+      },
+      {
+        "name": "清洁塑料饮料瓶",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 6.363,
+        "reason": ""
+      },
+      {
+        "name": "黄瓜皮",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 3.197,
+        "reason": ""
+      },
+      {
+        "name": "剩下的米饭",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 3.804,
+        "reason": ""
+      },
+      {
+        "name": "腐烂菜叶",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 7.519,
+        "reason": ""
+      },
+      {
+        "name": "废旧水银温度计",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 6.016,
+        "reason": ""
+      },
+      {
+        "name": "废油漆包装桶",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 5.852,
+        "reason": ""
+      },
+      {
+        "name": "过期止痛药片",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 6.274,
+        "reason": ""
+      },
+      {
+        "name": "一次性防护口罩",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 5.009,
+        "reason": ""
+      },
+      {
+        "name": "污染纸餐盒",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 3.104,
+        "reason": ""
+      },
+      {
+        "name": "碎陶瓷盘",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 4.465,
+        "reason": ""
+      },
+      {
+        "name": "瓶",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 1.7,
+        "reason": "已见特征不足"
+      },
+      {
+        "name": "zz635",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 0.0,
+        "reason": "已见特征不足"
+      },
+      {
+        "name": "混装",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 0.0,
+        "reason": "已见特征不足"
+      }
+    ]
+  },
+  "dev_final": {
+    "n": 15,
+    "correct": 15,
+    "reviews": 3,
+    "matrix": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    ],
+    "details": [
+      {
+        "name": "旧报刊",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 2.347,
+        "reason": ""
+      },
+      {
+        "name": "干净铝罐",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 6.945,
+        "reason": ""
+      },
+      {
+        "name": "清洁塑料饮料瓶",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 6.363,
+        "reason": ""
+      },
+      {
+        "name": "黄瓜皮",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 3.197,
+        "reason": ""
+      },
+      {
+        "name": "剩下的米饭",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 3.804,
+        "reason": ""
+      },
+      {
+        "name": "腐烂菜叶",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 7.519,
+        "reason": ""
+      },
+      {
+        "name": "废旧水银温度计",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 6.016,
+        "reason": ""
+      },
+      {
+        "name": "废油漆包装桶",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 5.852,
+        "reason": ""
+      },
+      {
+        "name": "过期止痛药片",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 6.274,
+        "reason": ""
+      },
+      {
+        "name": "一次性防护口罩",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 5.009,
+        "reason": ""
+      },
+      {
+        "name": "污染纸餐盒",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 3.104,
+        "reason": ""
+      },
+      {
+        "name": "碎陶瓷盘",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 4.465,
+        "reason": ""
+      },
+      {
+        "name": "瓶",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 1.7,
+        "reason": "名称缺少类型、材质或污染状态"
+      },
+      {
+        "name": "zz635",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 0.0,
+        "reason": "已见特征不足"
+      },
+      {
+        "name": "混装",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 0.0,
+        "reason": "已见特征不足"
+      }
+    ]
+  },
+  "test_baseline": {
+    "n": 24,
+    "correct": 22,
+    "reviews": 0,
+    "matrix": [
+      [
+        5,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "details": [
+      {
+        "name": "旧练习本",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 1.619,
+        "reason": ""
+      },
+      {
+        "name": "干净玻璃罐",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 7.074,
+        "reason": ""
+      },
+      {
+        "name": "干净的快递纸盒",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 3.374,
+        "reason": ""
+      },
+      {
+        "name": "空汽水易拉罐",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 3.375,
+        "reason": ""
+      },
+      {
+        "name": "废不锈钢勺",
+        "expected": "可回收物",
+        "prediction": "有害垃圾",
+        "gap": 0.863,
+        "reason": ""
+      },
+      {
+        "name": "干净洗发水塑料瓶",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 5.582,
+        "reason": ""
+      },
+      {
+        "name": "苹果果皮",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 4.779,
+        "reason": ""
+      },
+      {
+        "name": "喝剩的茶叶渣",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 3.462,
+        "reason": ""
+      },
+      {
+        "name": "烂生菜叶",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 4.081,
+        "reason": ""
+      },
+      {
+        "name": "剩下来的面条",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 2.652,
+        "reason": ""
+      },
+      {
+        "name": "发霉的吐司面包",
+        "expected": "易腐垃圾",
+        "prediction": "其他垃圾",
+        "gap": 0.414,
+        "reason": ""
+      },
+      {
+        "name": "橘子皮",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 2.442,
+        "reason": ""
+      },
+      {
+        "name": "废水银温度计",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 4.773,
+        "reason": ""
+      },
+      {
+        "name": "废旧荧光灯管",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 5.09,
+        "reason": ""
+      },
+      {
+        "name": "家用过期胃药",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 2.852,
+        "reason": ""
+      },
+      {
+        "name": "废镍镉电池",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 6.318,
+        "reason": ""
+      },
+      {
+        "name": "废油漆罐",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 3.308,
+        "reason": ""
+      },
+      {
+        "name": "旧纽扣电池",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 4.213,
+        "reason": ""
+      },
+      {
+        "name": "用完的卫生纸",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 3.256,
+        "reason": ""
+      },
+      {
+        "name": "碎陶瓷花盆",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 2.393,
+        "reason": ""
+      },
+      {
+        "name": "旧尿不湿",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 0.643,
+        "reason": ""
+      },
+      {
+        "name": "一次性湿纸巾",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 4.496,
+        "reason": ""
+      },
+      {
+        "name": "带油污的纸袋",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 3.895,
+        "reason": ""
+      },
+      {
+        "name": "普通无汞碱性电池",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 0.051,
+        "reason": ""
+      }
+    ]
+  },
+  "test_combined": {
+    "n": 24,
+    "correct": 23,
+    "reviews": 0,
+    "matrix": [
+      [
+        5,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "details": [
+      {
+        "name": "旧练习本",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 1.616,
+        "reason": ""
+      },
+      {
+        "name": "干净玻璃罐",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 11.698,
+        "reason": ""
+      },
+      {
+        "name": "干净的快递纸盒",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 6.638,
+        "reason": ""
+      },
+      {
+        "name": "空汽水易拉罐",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 4.83,
+        "reason": ""
+      },
+      {
+        "name": "废不锈钢勺",
+        "expected": "可回收物",
+        "prediction": "有害垃圾",
+        "gap": 0.867,
+        "reason": ""
+      },
+      {
+        "name": "干净洗发水塑料瓶",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 9.358,
+        "reason": ""
+      },
+      {
+        "name": "苹果果皮",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 6.288,
+        "reason": ""
+      },
+      {
+        "name": "喝剩的茶叶渣",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 4.969,
+        "reason": ""
+      },
+      {
+        "name": "烂生菜叶",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 4.833,
+        "reason": ""
+      },
+      {
+        "name": "剩下来的面条",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 3.398,
+        "reason": ""
+      },
+      {
+        "name": "发霉的吐司面包",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 0.335,
+        "reason": ""
+      },
+      {
+        "name": "橘子皮",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 2.437,
+        "reason": ""
+      },
+      {
+        "name": "废水银温度计",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 6.901,
+        "reason": ""
+      },
+      {
+        "name": "废旧荧光灯管",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 8.936,
+        "reason": ""
+      },
+      {
+        "name": "家用过期胃药",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 3.368,
+        "reason": ""
+      },
+      {
+        "name": "废镍镉电池",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 8.626,
+        "reason": ""
+      },
+      {
+        "name": "废油漆罐",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 5.03,
+        "reason": ""
+      },
+      {
+        "name": "旧纽扣电池",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 7.582,
+        "reason": ""
+      },
+      {
+        "name": "用完的卫生纸",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 3.253,
+        "reason": ""
+      },
+      {
+        "name": "碎陶瓷花盆",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 4.465,
+        "reason": ""
+      },
+      {
+        "name": "旧尿不湿",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 2.075,
+        "reason": ""
+      },
+      {
+        "name": "一次性湿纸巾",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 6.645,
+        "reason": ""
+      },
+      {
+        "name": "带油污的纸袋",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 4.346,
+        "reason": ""
+      },
+      {
+        "name": "普通无汞碱性电池",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 1.267,
+        "reason": ""
+      }
+    ]
+  },
+  "test_final": {
+    "n": 24,
+    "correct": 22,
+    "reviews": 2,
+    "matrix": [
+      [
+        5,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "details": [
+      {
+        "name": "旧练习本",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 1.616,
+        "reason": ""
+      },
+      {
+        "name": "干净玻璃罐",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 11.698,
+        "reason": ""
+      },
+      {
+        "name": "干净的快递纸盒",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 6.638,
+        "reason": ""
+      },
+      {
+        "name": "空汽水易拉罐",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 4.83,
+        "reason": ""
+      },
+      {
+        "name": "废不锈钢勺",
+        "expected": "可回收物",
+        "prediction": "需人工确认",
+        "gap": 0.867,
+        "reason": "前两类得分接近"
+      },
+      {
+        "name": "干净洗发水塑料瓶",
+        "expected": "可回收物",
+        "prediction": "可回收物",
+        "gap": 9.358,
+        "reason": ""
+      },
+      {
+        "name": "苹果果皮",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 6.288,
+        "reason": ""
+      },
+      {
+        "name": "喝剩的茶叶渣",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 4.969,
+        "reason": ""
+      },
+      {
+        "name": "烂生菜叶",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 4.833,
+        "reason": ""
+      },
+      {
+        "name": "剩下来的面条",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 3.398,
+        "reason": ""
+      },
+      {
+        "name": "发霉的吐司面包",
+        "expected": "易腐垃圾",
+        "prediction": "需人工确认",
+        "gap": 0.335,
+        "reason": "前两类得分接近"
+      },
+      {
+        "name": "橘子皮",
+        "expected": "易腐垃圾",
+        "prediction": "易腐垃圾",
+        "gap": 2.437,
+        "reason": ""
+      },
+      {
+        "name": "废水银温度计",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 6.901,
+        "reason": ""
+      },
+      {
+        "name": "废旧荧光灯管",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 8.936,
+        "reason": ""
+      },
+      {
+        "name": "家用过期胃药",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 3.368,
+        "reason": ""
+      },
+      {
+        "name": "废镍镉电池",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 8.626,
+        "reason": ""
+      },
+      {
+        "name": "废油漆罐",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 5.03,
+        "reason": ""
+      },
+      {
+        "name": "旧纽扣电池",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 7.582,
+        "reason": ""
+      },
+      {
+        "name": "用完的卫生纸",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 3.253,
+        "reason": ""
+      },
+      {
+        "name": "碎陶瓷花盆",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 4.465,
+        "reason": ""
+      },
+      {
+        "name": "旧尿不湿",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 2.075,
+        "reason": ""
+      },
+      {
+        "name": "一次性湿纸巾",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 6.645,
+        "reason": ""
+      },
+      {
+        "name": "带油污的纸袋",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 4.346,
+        "reason": ""
+      },
+      {
+        "name": "普通无汞碱性电池",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 1.267,
+        "reason": ""
+      }
+    ]
+  },
+  "challenge_before_scope": {
+    "n": 8,
+    "correct": 5,
+    "reviews": 4,
+    "matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        3
+      ]
+    ],
+    "details": [
+      {
+        "name": "电池",
+        "expected": "需人工确认",
+        "prediction": "有害垃圾",
+        "gap": 3.395,
+        "reason": ""
+      },
+      {
+        "name": "纸盒",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 0.579,
+        "reason": "前两类得分接近"
+      },
+      {
+        "name": "奶茶杯",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 0.53,
+        "reason": "前两类得分接近"
+      },
+      {
+        "name": "混合垃圾",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 0.0,
+        "reason": "已见特征不足"
+      },
+      {
+        "name": "废旧沙发",
+        "expected": "需人工确认",
+        "prediction": "有害垃圾",
+        "gap": 1.774,
+        "reason": ""
+      },
+      {
+        "name": "洗净的塑料奶茶杯",
+        "expected": "可回收物",
+        "prediction": "需人工确认",
+        "gap": 0.093,
+        "reason": "前两类得分接近"
+      },
+      {
+        "name": "带油污的塑料奶茶杯",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 4.666,
+        "reason": ""
+      },
+      {
+        "name": "废弃含汞纽扣电池",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 11.903,
+        "reason": ""
+      }
+    ]
+  },
+  "challenge_final": {
+    "n": 8,
+    "correct": 7,
+    "reviews": 6,
+    "matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        5
+      ]
+    ],
+    "details": [
+      {
+        "name": "电池",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 3.395,
+        "reason": "名称缺少类型、材质或污染状态"
+      },
+      {
+        "name": "纸盒",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 0.579,
+        "reason": "名称缺少类型、材质或污染状态"
+      },
+      {
+        "name": "奶茶杯",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 0.53,
+        "reason": "名称缺少类型、材质或污染状态"
+      },
+      {
+        "name": "混合垃圾",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 0.0,
+        "reason": "已见特征不足"
+      },
+      {
+        "name": "废旧沙发",
+        "expected": "需人工确认",
+        "prediction": "需人工确认",
+        "gap": 1.774,
+        "reason": "可能属于大件垃圾，请查询属地收运指引"
+      },
+      {
+        "name": "洗净的塑料奶茶杯",
+        "expected": "可回收物",
+        "prediction": "需人工确认",
+        "gap": 0.093,
+        "reason": "前两类得分接近"
+      },
+      {
+        "name": "带油污的塑料奶茶杯",
+        "expected": "其他垃圾",
+        "prediction": "其他垃圾",
+        "gap": 4.666,
+        "reason": ""
+      },
+      {
+        "name": "废弃含汞纽扣电池",
+        "expected": "有害垃圾",
+        "prediction": "有害垃圾",
+        "gap": 11.903,
+        "reason": ""
+      }
+    ]
+  }
+}

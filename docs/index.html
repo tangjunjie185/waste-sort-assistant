@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="输入废弃物名称，查看按杭州生活垃圾四分类给出的建议。">
+  <meta name="theme-color" content="#123f34">
+  <title>生活垃圾分类助手</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:,">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="scope">杭州生活垃圾四分类</p>
+      <h1>生活垃圾分类助手</h1>
+      <p class="intro">输入废弃物名称，查看分类建议和模型依据。</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="panel tool" aria-labelledby="form-title">
+      <h2 id="form-title">查询分类</h2>
+      <form id="classifier-form" novalidate>
+        <label for="item-name">废弃物名称</label>
+        <div class="controls">
+          <input id="item-name" name="item" type="text" placeholder="例如：空汽水易拉罐"
+                 autocomplete="off" spellcheck="false" aria-describedby="input-hint">
+          <button id="classify" class="primary" type="submit" disabled>开始分类</button>
+          <button id="clear" class="secondary" type="button">清空</button>
+        </div>
+        <p class="hint" id="input-hint">最多 40 个字或数字，可以写上材质或污染状态。</p>
+      </form>
+
+      <div class="examples" aria-label="可点击的查询示例">
+        <span>试试</span>
+        <button type="button" class="example" disabled>空汽水易拉罐</button>
+        <button type="button" class="example" disabled>苹果果皮</button>
+        <button type="button" class="example" disabled>废旧荧光灯管</button>
+        <button type="button" class="example" disabled>碎陶瓷花盆</button>
+        <button type="button" class="example" disabled>奶茶杯</button>
+      </div>
+
+      <section class="result" id="result" aria-labelledby="result-title" data-state="waiting">
+        <h2 id="result-title">分类结果</h2>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <p class="outcome" id="outcome">正在加载</p>
+          <p class="detail" id="detail">正在读取分类数据。</p>
+        </div>
+        <div id="explanation" hidden>
+          <dl class="scores" aria-label="各类别相对得分">
+            <div data-tone="recycle"><dt>可回收物</dt><dd data-score="可回收物"></dd></div>
+            <div data-tone="food"><dt>易腐垃圾</dt><dd data-score="易腐垃圾"></dd></div>
+            <div data-tone="hazard"><dt>有害垃圾</dt><dd data-score="有害垃圾"></dd></div>
+            <div data-tone="other"><dt>其他垃圾</dt><dd data-score="其他垃圾"></dd></div>
+          </dl>
+          <p class="hint">得分与最高分相比，0.00 表示并列或单独排名第一。</p>
+          <p class="evidence"><strong>支持特征</strong> <span id="evidence"></span></p>
+        </div>
+        <noscript><p class="detail">请启用 JavaScript 后刷新页面。</p></noscript>
+      </section>
+    </section>
+
+    <aside class="panel guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">分类速查</h2>
+      <dl class="categories">
+        <div data-tone="recycle">
+          <dt>可回收物</dt><dd>易拉罐、干净纸盒、空玻璃瓶</dd>
+        </div>
+        <div data-tone="food">
+          <dt>易腐垃圾</dt><dd>果皮、菜叶、剩饭</dd>
+        </div>
+        <div data-tone="hazard">
+          <dt>有害垃圾</dt><dd>废荧光灯管、过期药品、含汞电池</dd>
+        </div>
+        <div data-tone="other">
+          <dt>其他垃圾</dt><dd>碎陶瓷、用过的纸巾、一次性口罩</dd>
+        </div>
+      </dl>
+      <p class="hint">本工具用于教学演示。实际投放请结合材质、污染状态和当地指引。</p>
+      <a href="https://hzmm.hangzhou.gov.cn/art/2020/6/10/art_1229702313_1143.html">查看杭州分类指南</a>
+    </aside>
+  </main>
+</body>
+</html>
