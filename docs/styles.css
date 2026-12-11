@@ -174,6 +174,27 @@ form .hint { margin-top: .45rem; }
 .chart .series-two { fill: #9b561e; stroke: #9b561e; }
 .chart .plot-line { fill: none; stroke-width: 2; }
 .chart .plot-line.series-two { stroke-dasharray: 4 3; }
+.game-switches, .game-actions, .game-meta { display: flex; flex-wrap: wrap; align-items: end; gap: .45rem .7rem; }
+.game-actions, .game-meta { margin: .7rem 0; }
+.game-actions select { width: auto; }
+.game-switches [aria-pressed="true"] { background: #e1f0eb; border-color: #2b785f; font-weight: 700; }
+.game-switches a, .game-panel a { color: #195a46; text-underline-offset: .2em; }
+.game-panel { margin-top: .85rem; padding: 1rem; border: 1px solid #d6e5df; border-radius: .7rem; background: #f4f9f7; }
+.game-panel :is(h2, h3) { margin-bottom: .45rem; }
+.game-panel #challenge-finish { margin-top: .7rem; }
+.game-panel #challenge-share, .game-panel #knowledge-prev, .game-panel #knowledge-next { margin-top: .55rem; }
+.game-meta { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.sort-item { position: relative; z-index: 1; touch-action: none; font-weight: 750; margin: .75rem 0; }
+.sort-item.dragging { pointer-events: none; z-index: 2; }
+.sort-item.landed { transform: translate(var(--land-x), var(--land-y)) scale(.48); opacity: 0; transition: transform .28s ease-out, opacity .28s ease-out; }
+.game-bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .45rem; max-width: 42rem; }
+.game-bin { min-height: 3.65rem; color: var(--tone); font-weight: 700; border-style: dashed; }
+.game-bin:is([aria-pressed="true"], [data-hover]) { border-style: solid; border-color: var(--tone); }
+.game-bin[data-answer="correct"] { background: #e1f0eb; border-color: #307d64; color: #1a513e; }
+.game-bin[data-answer="selected"] { background: #fff3dd; border-color: #a8602c; color: #844617; }
+.notes-entries { list-style: none; padding: 0; margin: .7rem 0; display: grid; gap: .45rem; }
+.notes-entries li { padding: .6rem; border: 1px solid #d6e5df; border-radius: .55rem; overflow-wrap: anywhere; }
+.notes-entries p { margin-bottom: .35rem; }
 
 @media (max-width: 50rem) {
   .hero-layout { flex-wrap: wrap; align-items: start; }
@@ -221,6 +242,10 @@ form .hint { margin-top: .45rem; }
   .chart .series-one { fill: #a0dfbf; stroke: #a0dfbf; }
   .chart .series-two { fill: #ffcf9e; stroke: #ffcf9e; }
   .chart .plot-line { fill: none; }
+  .game-panel, .notes-entries li { background: #223e34; border-color: #59776c; }
+  .game-switches [aria-pressed="true"], .game-bin[data-answer="correct"] { background: #244a3a; color: #b7efd6; border-color: #8cd3b2; }
+  .game-bin[data-answer="selected"] { background: #513721; color: #ffcf9e; border-color: #e3a46f; }
+  .game-switches a, .game-panel a { color: #b5ead7; }
 }
 
 @media (prefers-reduced-motion: reduce) {

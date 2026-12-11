@@ -367,4 +367,11 @@ train_web	用过的一次性吸管	其他垃圾
 普通无汞碱性电池	普通无汞干电池
 5号无汞干电池	普通无汞干电池
 `,
+  knowledge: String.raw`title	text	source	url
+有残留先分开	奶茶杯里的食物残留与杯身分开投放。杯身倒空后，再按材质、污染程度和投放点标识处理。	杭州市政府垃圾分类指南解读	https://hzmm.hangzhou.gov.cn/art/2020/6/10/art_1229702313_1143.html
+轻微油迹还可以核对回收	杭州 2026 年低值回收口径涵盖部分轻微污染的纸塑容器，投放前先倒空残留，查看现场标识。	杭州低值回收解读	https://ori.hangzhou.com.cn/ornews/content/2026-08/18/content_9283362.htm
+旧沙发要看专用点	沙发、床垫等大件垃圾通常由专用点集中清运，先问物业或社区是否有投放点或上门方式。	杭州大件垃圾收运说明	https://hznews.hangzhou.com.cn/chengshi/content/2026-11/27/content_9377398.htm
+易腐垃圾有不同的处理去向	分出的易腐垃圾可以经厌氧处理或堆肥等工艺利用，具体取决于收运和处理条件。	杭州生活垃圾管理条例 2026 年修订说明	https://hznews.hangzhou.com.cn/xinzheng/tongzhi/content/2026-07/01/content_9247731.htm
+装修垃圾单独归集	家里装修产生的砖块和石膏等，向物业询问指定集置点，按要求分类装袋或捆扎后交到指定点。	杭州市建筑垃圾管理条例	https://hzdaily.hangzhou.com.cn/hzrb/2025/04/24/article_detail_1_20250424A041.html
+`,
 };

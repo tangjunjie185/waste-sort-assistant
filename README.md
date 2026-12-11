@@ -13,6 +13,7 @@
 - 低匹配度时可以点选相近条目。选择「分错了」可在当前浏览器中保存纠错，再导出 JSON。
 - 首页下方的「校园分类小挑战」提供四道题，包含即时解析和本轮成绩。
 - 展开「方法与数据」可在浏览器里重算原始四个划分的准确率和拒识结果，查看 SVG 图表并导出包含矩阵、阈值扫描和消融对比的 JSON。
+- 「分类练习室」聚合十题闯关、拖拽分桶、随机题、错题本和今日小知识。选择不限时可取消倒计时。成绩和错题保存在当前浏览器，支持下载成绩 PNG 或导出错题 JSON。
 
 网页使用原生 HTML、CSS 和 JavaScript，查询内容与纠错均在浏览器本地处理。
 
@@ -43,6 +44,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 | `docs/packaging.mjs` | 外卖盒、奶茶杯的识别和追问建议 |
 | `docs/data/waste_data.tsv` | 网页训练 241 条，包含桌面版原来的 80 条训练样本；桌面开发 15 条、留出 24 条、边界诊断 8 条 |
 | `docs/data/aliases.tsv` | 75 个常用别名对应的标准词条 |
+| `docs/data/knowledge.tsv` | 每日小知识的显示文字与出处 |
 | `docs/data/file-data.js` | 双击打开时读取的原始 TSV 对照表。修改 TSV 时同步这份内容 |
 | `desktop/waste_app.pyw`、`desktop/waste_model.py` | Python 桌面原型及模型 |
 | `desktop/evaluate.py`、`desktop/evaluation.json` | 评估脚本和逐条结果 |

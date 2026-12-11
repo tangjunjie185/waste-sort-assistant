@@ -250,6 +250,7 @@
     try {
       localStorage.setItem(storageKey, JSON.stringify(updated));
       savedCorrections = updated;
+      window.dispatchEvent(new Event("waste-sort-corrections-updated"));
       updateExport();
       correctionForm.hidden = true;
       reportError.setAttribute("aria-expanded", "false");
