@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://tangjunjie185.github.io/waste-sort-assistant/">
   <title>杭州生活垃圾分类助手</title>
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <script>
     if (location.protocol !== "file:") {
@@ -68,7 +68,6 @@
   <header class="hero">
     <div class="container hero-layout">
       <div>
-        <p class="scope">杭州生活垃圾四分类</p>
         <h1>杭州生活垃圾分类助手</h1>
         <p class="intro">输入废弃物名称，查看分类、匹配度和投放建议。</p>
       </div>
@@ -114,6 +113,7 @@
           <p class="outcome" id="outcome">正在加载</p>
           <p class="detail" id="detail">正在读取分类数据。</p>
         </div>
+        <img class="empty-illustration" src="./empty-sorting.webp" alt="" width="352" height="352" decoding="async">
         <div class="skeleton" id="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
         <button class="secondary retry" id="retry" type="button" hidden>重试</button>
         <form id="packaging-form" class="packaging" aria-labelledby="packaging-title" hidden>
@@ -350,7 +350,14 @@
           <h2 id="notes-heading">错题本</h2>
           <p class="hint" id="notes-summary">记录练习中答错的条目和查询纠错。用户提交的纠错建议单独标明。</p>
           <ul id="notes-entries" class="notes-entries"></ul>
-          <p class="hint" id="notes-empty">还没有错题或纠错建议。</p>
+          <div class="notebook-empty" id="notes-empty">
+            <img src="./empty-sorting.webp" alt="" width="352" height="352" loading="lazy" decoding="async">
+            <div>
+              <p class="empty-heading">还没有错题或纠错建议</p>
+              <p class="hint">做一道随机题，答错的物品会出现在这里。</p>
+              <button class="secondary" id="notes-empty-practice" type="button">随机练一题</button>
+            </div>
+          </div>
           <button class="secondary" id="notes-export" type="button" aria-describedby="notes-summary" aria-disabled="true">导出错题本 JSON</button>
         </section>
 
@@ -456,7 +463,7 @@
       function loadGames() {
         if (!games.open || gamesLoading) return;
         gamesLoading = true;
-        load("./games.mjs?v=2").catch(() => {
+        load("./games.mjs?v=3").catch(() => {
           document.querySelector("#games-status").textContent = "玩法暂不可用，可合上再展开重试。";
           gamesLoading = false;
         });

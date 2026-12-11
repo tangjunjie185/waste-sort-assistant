@@ -489,6 +489,7 @@
     const rows = noteRows();
     if (rows.length) download(new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" }), "杭州垃圾分类错题本.json");
   });
+  find("notes-empty-practice").addEventListener("click", () => startRandom());
   window.addEventListener("waste-sort-dataset-ready", initialize);
   window.addEventListener("waste-sort-dataset-error", () => { status.textContent = "玩法需要分类数据，请在查询区重试。"; });
   window.addEventListener("waste-sort-corrections-updated", renderNotebook);
