@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="16" viewBox="0 0 64 16" shape-rendering="crispEdges">
+  <!-- Bottle, leaf, spent cell and ceramic shard. Each sprite occupies 16 units. -->
+  <g fill="#25434b">
+    <path d="M6 1h5v2h-1v2h2v2h1v7h-1v1H4v-1H3V7h1V5h2z"/>
+    <path d="M18 9h1V7h2V5h3V4h3V2h3v6h-1v3h-2v2h-6v1h-2v1h-2v-2h2v-1h-1z"/>
+    <path d="M38 1h4v2h3v12H35V3h3z"/>
+    <path d="M50 4h5v2h3v1h4v3h-2v2h-2v2h-6v-2h-1V8h-1z"/>
+  </g>
+  <path fill="#74c7ee" d="M7 2h3v1H7zm0 3h2v1h2v2h1v5H5V7h2z"/>
+  <path fill="#daf5ff" d="M5 8h7v3H5z"/>
+  <path fill="#9ad861" d="M20 9h2V7h3V6h3V4h1v4h-1v2h-2v2h-5v-1h2V9h2V8h-3v2h-2z"/>
+  <path fill="#fa887f" d="M36 4h8v10h-8z"/><path fill="#fff0bd" d="M40 5h2v2h-1v1h2v1h-1v1h-1v2h-2v-2h1V9h-2V8h1V7h1z"/>
+  <path fill="#b1bdce" d="M52 6h2v1h3v1h4v1h-2v2h-2v2h-4v-2h-1z"/><path fill="#f6e6cb" d="M53 8h2v1h2v1h-3V9h-1z"/>
+</svg>

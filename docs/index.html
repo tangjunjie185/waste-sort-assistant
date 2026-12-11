@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://tangjunjie185.github.io/waste-sort-assistant/">
   <title>杭州生活垃圾分类助手</title>
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <script>
     if (location.protocol !== "file:") {
@@ -70,11 +70,19 @@
       <div>
         <h1>杭州生活垃圾分类助手</h1>
         <p class="intro">输入废弃物名称，查看分类、匹配度和投放建议。</p>
+        <a class="hero-challenge needs-js" href="#learning-games">
+          <span class="challenge-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <strong>试试校园分类玩法</strong>
+        </a>
       </div>
-      <a class="hero-challenge needs-js" href="#learning-games">
-        <span class="challenge-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <span><strong>试试校园分类玩法</strong><small>闯关、分桶和错题重练</small></span>
-      </a>
+      <div class="station-frame">
+        <div class="station-scene">
+          <img src="./lakeside-station.webp" width="768" height="256" alt="像素画里的杭州湖畔分类站。石桥和层塔前，蓝、绿、红、灰四个桶依次标着瓶子、树叶、电池和碎陶片。" fetchpriority="high">
+          <div class="station-labels" aria-hidden="true">
+            <i data-tone="recycle"></i><i data-tone="food"></i><i data-tone="hazard"></i><i data-tone="other"></i>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -113,7 +121,7 @@
           <p class="outcome" id="outcome">正在加载</p>
           <p class="detail" id="detail">正在读取分类数据。</p>
         </div>
-        <img class="empty-illustration" src="./empty-sorting.webp" alt="" width="352" height="352" decoding="async">
+        <img class="empty-illustration" src="./station-bot.svg" alt="" width="352" height="352" decoding="async">
         <div class="skeleton" id="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
         <button class="secondary retry" id="retry" type="button" hidden>重试</button>
         <form id="packaging-form" class="packaging" aria-labelledby="packaging-title" hidden>
@@ -351,7 +359,7 @@
           <p class="hint" id="notes-summary">记录练习中答错的条目和查询纠错。用户提交的纠错建议单独标明。</p>
           <ul id="notes-entries" class="notes-entries"></ul>
           <div class="notebook-empty" id="notes-empty">
-            <img src="./empty-sorting.webp" alt="" width="352" height="352" loading="lazy" decoding="async">
+            <img src="./station-bot.svg" alt="" width="352" height="352" loading="lazy" decoding="async">
             <div>
               <p class="empty-heading">还没有错题或纠错建议</p>
               <p class="hint">做一道随机题，答错的物品会出现在这里。</p>
