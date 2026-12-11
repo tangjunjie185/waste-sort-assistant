@@ -289,8 +289,10 @@
     show("loading", "正在加载", "正在读取分类数据。");
     try {
       const [waste, aliases] = await loadData(reload);
-      const training = readDataset(waste).filter(({ split }) => split === "train" || split === "train_web");
-      model = new WasteClassifier(training, { aliases: readAliases(aliases) });
+      const rows = readDataset(waste);
+      const aliasesByName = readAliases(aliases);
+      const training = rows.filter(({ split }) => split === "train" || split === "train_web");
+      model = new WasteClassifier(training, { aliases: aliasesByName });
       for (const control of initiallyInactive) {
         control.removeAttribute("aria-disabled");
         control.removeAttribute("aria-describedby");
@@ -299,12 +301,15 @@
       input.setAttribute("aria-describedby", "input-hint");
       availability.hidden = true;
       classify();
+      globalThis.WasteSort.dataset = { rows, aliases: aliasesByName };
+      window.dispatchEvent(new Event("waste-sort-dataset-ready"));
       if (reload) input.focus();
     } catch {
       model = null;
       availability.textContent = "查询暂不可用，请在结果区重试。";
       show("error", "分类数据加载失败", "请检查网络连接后重试。");
       retry.hidden = false;
+      window.dispatchEvent(new Event("waste-sort-dataset-error"));
     } finally {
       result.setAttribute("aria-busy", "false");
       find("#skeleton").hidden = true;

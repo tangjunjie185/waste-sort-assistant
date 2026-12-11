@@ -121,16 +121,31 @@
         .slice(0, 3).map(({ label }) => label);
     }
 
-    predict(rawName) {
-      const name = this.canonical(rawName);
+    scoreName(name) {
       const all = features(name, this.bigrams);
       const tokens = all.filter((token) => this.vocabulary.has(token));
-      const distinct = [...new Set(tokens)];
-      const entry = this.catalog.get(name);
       const scores = CATEGORIES.map((category) => {
         const evidence = tokens.reduce((sum, token) => sum + this.logLikelihood(category, token), 0);
         return this.classes.get(category).logPrior + evidence;
       });
+      return { all, tokens, distinct: [...new Set(tokens)], scores };
+    }
+
+    evaluationEvidence(rawName) {
+      const name = normalize(rawName);
+      const { distinct, scores } = this.scoreName(name);
+      const [first, second] = CATEGORIES.map((_, i) => i).sort((a, b) => scores[b] - scores[a]);
+      return {
+        category: CATEGORIES[first],
+        gap: scores[first] - scores[second],
+        fixedReview: BULKY.has(name) || INCOMPLETE.has(name) || distinct.length < 2,
+      };
+    }
+
+    predict(rawName) {
+      const name = this.canonical(rawName);
+      const { all, tokens, distinct, scores } = this.scoreName(name);
+      const entry = this.catalog.get(name);
       if (entry) {
         const index = CATEGORIES.indexOf(entry.label);
         const strongestAlternative = Math.max(...scores.filter((_, i) => i !== index));

@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://tangjunjie185.github.io/waste-sort-assistant/">
   <title>杭州生活垃圾分类助手</title>
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <script>
     if (location.protocol !== "file:") {
@@ -206,6 +206,62 @@
         <p id="export-hint" class="hint">还没有可导出的纠错记录。</p>
       </div>
     </aside>
+    <details class="panel lesson needs-js" id="method-and-data">
+      <summary>方法与数据</summary>
+      <div class="lesson-body">
+        <section class="lesson-block" aria-labelledby="method-title">
+          <h2 id="method-title">从物品名称到分类</h2>
+          <p>朴素贝叶斯可以用少量已标注的词条统计每类垃圾常见的文字线索，适合在浏览器里快速训练，也便于演示每一步。</p>
+          <p>以「鸡蛋壳」为例，字符 1-gram 切成「鸡」「蛋」「壳」，2-gram 切成「鸡蛋」「蛋壳」。拉普拉斯平滑给未在某一类别中出现的特征留出非零概率。把概率取对数后相加，可以避免长名称上连续相乘导致的数值下溢。</p>
+          <dl class="rule-list">
+            <div><dt>已见特征不足两个</dt><dd>拦截线索太少的简称、错别字和陌生名称。</dd></div>
+            <div><dt>前两类得分差 &lt; 阈值</dt><dd>拦截两类难以区分的输入，阈值越大，自动分类越谨慎。</dd></div>
+            <div><dt>大件垃圾</dt><dd>把沙发、床垫等需要专门收运的名称交给人工核对。</dd></div>
+            <div><dt>缺少材质或状态</dt><dd>电池、奶茶杯等名称需要补足类型、材质或污染情况。网页查询还可触发容器追问。</dd></div>
+          </dl>
+        </section>
+        <section class="lesson-block" aria-labelledby="evaluation-title">
+          <h2 id="evaluation-title">浏览器评估看板</h2>
+          <p class="hint">实验只用原始 <code>train</code> 拟合。网页日常查询还使用扩展词条、别名和追问；实验关闭这些增强，用相同的测试集比较字符特征和拒识阈值。</p>
+          <p id="evaluation-status" role="status">展开后将读取数据并计算。</p>
+          <div id="evaluation-dashboard" hidden>
+            <p class="hint" id="metric-definitions">准确率为标签一致数除以样本总数，错误数为标签不一致数，包含应明确但转人工的条目。自动误判指给出了错误的明确分类。</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="各划分评估指标">
+              <table aria-describedby="metric-definitions">
+                <caption>各划分指标 · 阈值 1.0 · 双字开启</caption>
+                <thead><tr><th scope="col">划分</th><th scope="col">样本</th><th scope="col">明确</th><th scope="col">转人工</th><th scope="col">准确率</th><th scope="col">错误数</th><th scope="col">自动误判</th></tr></thead>
+                <tbody id="evaluation-rows"></tbody>
+              </table>
+            </div>
+            <div class="charts">
+              <section aria-labelledby="matrix-title">
+                <h3 id="matrix-title">混淆矩阵</h3>
+                <label for="matrix-split">查看划分</label>
+                <select id="matrix-split"><option value="test">test</option><option value="train">train</option><option value="dev">dev</option><option value="challenge">challenge</option></select>
+                <div id="matrix-chart" class="chart"></div>
+              </section>
+              <section aria-labelledby="threshold-title">
+                <h3 id="threshold-title">阈值敏感性 · test</h3>
+                <div id="threshold-chart" class="chart"></div>
+                <p id="threshold-note" class="hint"></p>
+                <p class="hint">覆盖率 = 明确数 ÷ 样本数。错误率 = 自动误判数 ÷ 明确数，明确数为零时留空。</p>
+              </section>
+              <section aria-labelledby="ablation-title">
+                <h3 id="ablation-title">消融对比 · test</h3>
+                <div id="ablation-chart" class="chart"></div>
+                <p id="ablation-note" class="hint"></p>
+              </section>
+            </div>
+            <button class="primary" id="export-evaluation" type="button">导出评估结果 JSON</button>
+          </div>
+        </section>
+        <section class="lesson-block" aria-labelledby="limits-title">
+          <h2 id="limits-title">适用边界与改进</h2>
+          <p>样本量为百条量级，文字词表有限。组合输入如「一次性筷子＋餐盒」应拆成两件查询。投放口径因地区而异，实验采用固定划分，尚无交叉验证结果。</p>
+          <p>下一步可从宿舍、食堂和快递站采集真实叫法，扩充独立测试集；完善别名归一和组合物品的规则层，再用交叉验证检查结果是否稳定。</p>
+        </section>
+      </div>
+    </details>
   </main>
   <footer class="container site-footer">
     <section class="panel quiz needs-js" id="campus-quiz" aria-labelledby="quiz-title" tabindex="-1">
@@ -243,7 +299,7 @@
   </footer>
   <script>
     (() => {
-      const runtime = ["./classifier.mjs?v=4", "./packaging.mjs?v=3"];
+      const runtime = ["./classifier.mjs?v=5", "./packaging.mjs?v=3"];
       const offline = location.protocol === "file:";
       const classic = (src) => new Promise((resolve, reject) => {
         const script = document.createElement("script");
@@ -258,7 +314,10 @@
         document.querySelector(".hero-challenge").hidden = true;
         document.querySelector("#campus-quiz").hidden = true;
       });
-      Promise.all(runtime.map(load)).then(() => load("./app.mjs?v=3")).catch(() => {
+      load("./evaluation.mjs").catch(() => {
+        document.querySelector("#evaluation-status").textContent = "评估看板暂不可用，请刷新页面重试。";
+      });
+      Promise.all(runtime.map(load)).then(() => load("./app.mjs?v=4")).catch(() => {
         document.querySelector("#result").setAttribute("aria-busy", "false");
         document.querySelector("#outcome").textContent = "暂时无法加载";
         document.querySelector("#detail").textContent = "请点击重试。";
@@ -267,6 +326,7 @@
         const retry = document.querySelector("#retry");
         retry.hidden = false;
         retry.addEventListener("click", () => location.reload());
+        window.dispatchEvent(new Event("waste-sort-dataset-error"));
       });
     })();
   </script>
