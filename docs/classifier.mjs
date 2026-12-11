@@ -117,7 +117,7 @@
         label,
         insertion: key.includes(name) ? 0 : 1,
         distance: distance(query, characters),
-      })).sort((a, b) => a.distance - b.distance || a.insertion - b.insertion)
+      })).sort((a, b) => a.insertion - b.insertion || a.distance - b.distance)
         .slice(0, 3).map(({ label }) => label);
     }
 
