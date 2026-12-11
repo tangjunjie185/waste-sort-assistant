@@ -9,8 +9,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; }
-h1, h2, p, dl, dd { margin: 0; }
-button, input { font: inherit; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+button, input, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: wait; opacity: .55; }
 :focus-visible { outline: 3px solid #0b8268; outline-offset: 3px; }
@@ -45,8 +45,8 @@ h2 { line-height: 1.35; font-size: 1.25rem; }
 form { margin-top: 1.2rem; }
 label { display: block; font-weight: 700; margin-bottom: .4rem; }
 .controls { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .6rem; }
-input, button { min-height: 2.75rem; border: 1px solid #c8dbd3; border-radius: .55rem; }
-input { min-width: 0; width: 100%; color: inherit; background: #fff; padding: .65rem .75rem; }
+input, select, button { min-height: 2.75rem; border: 1px solid #c8dbd3; border-radius: .55rem; }
+input, select { min-width: 0; width: 100%; color: inherit; background: #fff; padding: .65rem .75rem; }
 input::placeholder { color: #536d63; }
 input[aria-invalid="true"] { border-color: #ad5a20; }
 button { padding: .48rem .85rem; color: inherit; background: #fff; }
@@ -64,6 +64,12 @@ form .hint { margin-top: .45rem; }
 .outcome { margin-top: .35rem; font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 750; line-height: 1.35; color: var(--tone, #174f3d); }
 .detail { margin-top: .3rem; overflow-wrap: anywhere; }
 .result[data-state="review"], .result[data-state="invalid"], .result[data-state="error"] { --tone: #854412; background: #fff9ee; border-color: #ecd9b9; }
+.packaging { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #c8dbd3; }
+.packaging h3 { font-size: 1rem; margin-bottom: .65rem; }
+.packaging-questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.packaging-questions label { font-size: .9rem; }
+.packaging-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; margin-top: .85rem; }
+.packaging-actions a { color: #195a46; text-underline-offset: .2em; }
 .scores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; margin: 1rem 0 .45rem; }
 .scores div { padding: .48rem; border: 1px solid #dce8e2; border-radius: .5rem; background: #fff; }
 .scores dt { font-size: .875rem; color: var(--tone); }
@@ -94,5 +100,6 @@ form .hint { margin-top: .45rem; }
   .hero { padding-top: 2.2rem; }
   .controls { grid-template-columns: minmax(0, 1fr) auto; }
   .controls input { grid-column: 1 / -1; }
+  .packaging-questions { grid-template-columns: minmax(0, 1fr); }
   .scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

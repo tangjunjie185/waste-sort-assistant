@@ -1,4 +1,5 @@
 import { CATEGORIES, REVIEW, WasteClassifier, normalize, readDataset } from "./classifier.mjs";
+import { packagingAdvice, packagingKind } from "./packaging.mjs";
 
 const form = document.querySelector("#classifier-form");
 const input = document.querySelector("#item-name");
@@ -8,12 +9,21 @@ const examples = document.querySelectorAll(".example");
 const result = document.querySelector("#result");
 const outcome = document.querySelector("#outcome");
 const detail = document.querySelector("#detail");
+const packagingForm = document.querySelector("#packaging-form");
+const packagingTitle = document.querySelector("#packaging-title");
+const packagingMaterial = document.querySelector("#packaging-material");
+const residueLabel = document.querySelector("#residue-label");
 const explanation = document.querySelector("#explanation");
 const evidence = document.querySelector("#evidence");
 const scoreNodes = document.querySelectorAll("[data-score]");
 const tones = new Map(CATEGORIES.map((category, index) => [
   category, ["recycle", "food", "hazard", "other"][index],
 ]));
+const packagingLabels = {
+  box: { title: "外卖盒投放查询", residue: "是否有食物或汤汁残留" },
+  cup: { title: "奶茶杯投放查询", residue: "是否有饮料或配料残留" },
+};
+let activePackaging = null;
 
 function show(state, title, message) {
   result.dataset.state = state;
@@ -28,14 +38,41 @@ function show(state, title, message) {
 }
 
 function resetResult() {
+  resetPackaging();
   show("waiting", "等待输入", "输入名称后按回车，或点击上方示例。");
 }
 
+function resetPackaging() {
+  activePackaging = null;
+  packagingForm.reset();
+  packagingForm.hidden = true;
+}
+
+function askAboutPackaging() {
+  show("followup", "请补充容器情况", "只填写盒身或杯身的情况。选完三项后查看投放建议。");
+}
+
 function classify(model) {
+  resetPackaging();
   const name = normalize(input.value);
   if (!name || Array.from(name).length > 40) {
     const message = name ? "名称最多 40 个字或数字。" : "请输入包含文字或数字的废弃物名称。";
     show("invalid", "请检查输入", message);
+    return;
+  }
+
+  const kind = packagingKind(name);
+  if (kind === "multiple") {
+    show("review", "请分开查询", "一次查询一件容器。请分别输入外卖盒和奶茶杯。");
+    return;
+  }
+  if (kind) {
+    activePackaging = kind;
+    packagingTitle.textContent = packagingLabels[kind].title;
+    residueLabel.textContent = packagingLabels[kind].residue;
+    askAboutPackaging();
+    packagingForm.hidden = false;
+    packagingMaterial.focus();
     return;
   }
 
@@ -59,6 +96,19 @@ clear.addEventListener("click", () => {
   input.value = "";
   if (!submit.disabled) resetResult();
   input.focus();
+});
+
+input.addEventListener("input", () => {
+  if (!submit.disabled && result.dataset.state !== "waiting") resetResult();
+});
+packagingForm.addEventListener("change", askAboutPackaging);
+packagingForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!activePackaging) return;
+  const answers = Object.fromEntries(new FormData(packagingForm));
+  const advice = packagingAdvice(activePackaging, answers);
+  show(advice.state, advice.title, advice.message);
+  outcome.scrollIntoView({ block: "nearest" });
 });
 
 form.addEventListener("submit", (event) => event.preventDefault());

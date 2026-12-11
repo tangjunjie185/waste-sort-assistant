@@ -6,9 +6,9 @@
   <meta name="description" content="输入废弃物名称，查看按杭州生活垃圾四分类给出的建议。">
   <meta name="theme-color" content="#123f34">
   <title>生活垃圾分类助手</title>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
   <link rel="icon" href="data:,">
-  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./app.mjs?v=2"></script>
 </head>
 <body>
   <header class="hero">
@@ -39,6 +39,7 @@
         <button type="button" class="example" disabled>苹果果皮</button>
         <button type="button" class="example" disabled>废旧荧光灯管</button>
         <button type="button" class="example" disabled>碎陶瓷花盆</button>
+        <button type="button" class="example" disabled>外卖盒</button>
         <button type="button" class="example" disabled>奶茶杯</button>
       </div>
 
@@ -48,6 +49,44 @@
           <p class="outcome" id="outcome">正在加载</p>
           <p class="detail" id="detail">正在读取分类数据。</p>
         </div>
+        <form id="packaging-form" class="packaging" aria-labelledby="packaging-title" hidden>
+          <h3 id="packaging-title">容器投放查询</h3>
+          <div class="packaging-questions">
+            <div>
+              <label for="packaging-material">容器材质</label>
+              <select id="packaging-material" name="material" required>
+                <option value="">请选择</option>
+                <option value="plastic">硬塑料</option>
+                <option value="paper">纸质或纸塑复合</option>
+                <option value="metal">金属或铝箔</option>
+                <option value="other">泡沫或其他材质</option>
+                <option value="unknown">不确定</option>
+              </select>
+            </div>
+            <div>
+              <label for="packaging-grease">油污情况</label>
+              <select id="packaging-grease" name="grease" required>
+                <option value="">请选择</option>
+                <option value="none">没有油污</option>
+                <option value="light">只有轻微油迹</option>
+                <option value="heavy">有明显油污</option>
+                <option value="unknown">不确定</option>
+              </select>
+            </div>
+            <div>
+              <label id="residue-label" for="packaging-residue">是否有残留</label>
+              <select id="packaging-residue" name="residue" required>
+                <option value="">请选择</option>
+                <option value="no">没有</option>
+                <option value="yes">有</option>
+              </select>
+            </div>
+          </div>
+          <div class="packaging-actions">
+            <button type="submit" class="primary">查看投放建议</button>
+            <a class="hint" href="https://ori.hangzhou.com.cn/ornews/content/2026-08/18/content_9283362.htm">杭州低值回收指引</a>
+          </div>
+        </form>
         <div id="explanation" hidden>
           <dl class="scores" aria-label="各类别相对得分">
             <div data-tone="recycle"><dt>可回收物</dt><dd data-score="可回收物"></dd></div>
