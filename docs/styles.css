@@ -373,12 +373,17 @@ h1 { font-size: clamp(1.9rem, 3.15vw, 2.9rem); letter-spacing: .005em; text-shad
 .station-labels [data-tone="food"] { left: 72.35%; }
 .station-labels [data-tone="hazard"] { left: 80.6%; }
 .station-labels [data-tone="other"] { left: 88.5%; }
-.hero-challenge {
-  display: inline-flex; margin-top: 1.1rem; min-height: 2.75rem;
+.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.1rem; }
+.hero-actions a {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem;
   padding: .4rem .85rem; border: 2px solid #193b38; border-radius: 3px;
-  background: #ffdc86; color: #233b34; box-shadow: 3px 3px #092d29;
+  box-shadow: 3px 3px #092d29; text-decoration: none;
 }
-.hero-challenge:hover { background: #ffe7aa; }
+.hero-actions .hero-challenge { background: #ffdc86; color: #233b34; }
+.hero-actions .hero-challenge:hover { background: #ffe7aa; }
+.hero-actions .hero-repository { border-color: #99c4b2; color: #edf8f1; }
+.hero-repository:hover { background: #255650; text-decoration: underline; text-underline-offset: .2em; }
+.hero-repository:focus-visible { outline-color: #bcebd9; }
 .challenge-mark { transform: rotate(-2deg); }
 .challenge-mark span { border-radius: 0; outline: 1px solid #496457; }
 .panel {
@@ -417,7 +422,7 @@ h1 { font-size: clamp(1.9rem, 3.15vw, 2.9rem); letter-spacing: .005em; text-shad
 @media (max-width: 54rem) {
   .hero-layout { grid-template-columns: 1fr; gap: 1.15rem; }
   .station-frame { max-width: 38rem; }
-  .hero-challenge { margin-top: .7rem; }
+  .hero-actions { margin-top: .7rem; }
 }
 @media (prefers-color-scheme: dark) {
   :root { --paper: #162721; --grid-dot: #93bda02d; --pixel-ink: #64867a; --pixel-shadow: #091c17; }
