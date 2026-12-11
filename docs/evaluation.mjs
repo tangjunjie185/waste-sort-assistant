@@ -49,7 +49,11 @@
         errorRate: "wrongClear / clear", wrong: "samples - correct",
       },
       metrics, thresholdSplit: "test", thresholds,
-      ablation: { split: "test", gap: defaultGap, withoutBigrams: summarize(withoutBigrams, labels, defaultGap), withBigrams: metrics.test },
+      ablation: {
+        split: "test", gap: defaultGap,
+        withoutBigrams: { ...summarize(withoutBigrams, labels, defaultGap), vocabularySize: baseline.vocabulary.size },
+        withBigrams: { ...metrics.test, vocabularySize: model.vocabulary.size },
+      },
     };
   }
 
@@ -180,7 +184,7 @@
     text(svg, 231, 232, "单字＋双字", "", "start");
     const delta = 100 * ((withBigrams.accuracy ?? 0) - (withoutBigrams.accuracy ?? 0));
     const change = Math.abs(delta) < .05 ? "持平" : `${delta > 0 ? "提高" : "降低"} ${Math.abs(delta).toFixed(1)} 个百分点`;
-    find("ablation-note").textContent = `加入双字后，测试集准确率${change}。双字保留「蛋壳」等相邻线索，也会扩大词表；罕见组合需要更多样本。`;
+    find("ablation-note").textContent = `加入双字后，测试集准确率${change}，训练词表从 ${withoutBigrams.vocabularySize} 个特征增至 ${withBigrams.vocabularySize} 个。双字保留「蛋壳」等相邻线索；罕见组合需要更多样本。`;
   }
 
   function renderWhenOpen() {

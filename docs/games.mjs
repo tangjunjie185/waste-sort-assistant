@@ -289,6 +289,7 @@
       sortCard.classList.add("landed");
       sortCard.setAttribute("aria-disabled", "true");
       for (const target of bins.children) target.setAttribute("aria-disabled", "true");
+      if (document.activeElement === sortCard) find("sort-next").focus();
     } else {
       recordMistake(sortItem, choice, "分桶");
       bin.dataset.answer = "selected";

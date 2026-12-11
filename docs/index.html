@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://tangjunjie185.github.io/waste-sort-assistant/">
   <title>杭州生活垃圾分类助手</title>
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <script>
     if (location.protocol !== "file:") {
@@ -185,20 +185,48 @@
 
     <aside class="panel guide" aria-labelledby="guide-title">
       <h2 id="guide-title">分类速查</h2>
-      <dl class="categories">
-        <div data-tone="recycle">
-          <dt>可回收物</dt><dd>易拉罐、干净纸盒、空玻璃瓶</dd>
-        </div>
-        <div data-tone="food">
-          <dt>易腐垃圾</dt><dd>果皮、菜叶、剩饭</dd>
-        </div>
-        <div data-tone="hazard">
-          <dt>有害垃圾</dt><dd>废荧光灯管、过期药品、含汞电池</dd>
-        </div>
-        <div data-tone="other">
-          <dt>其他垃圾</dt><dd>碎陶瓷、用过的纸巾、一次性口罩</dd>
-        </div>
-      </dl>
+      <div class="categories">
+        <details class="category-card" data-tone="recycle">
+          <summary><strong>可回收物</strong><small>快递纸箱、易拉罐、空玻璃瓶</small></summary>
+          <dl>
+            <div><dt>定义</dt><dd>适宜回收并重新利用的生活垃圾，如纸、塑料、玻璃、金属和织物。</dd></div>
+            <div><dt>投放</dt><dd>倒空内容物，能分开的材质分别处理，再看投放点收运标识。</dd></div>
+            <div><dt>容易分错</dt><dd>用过的纸巾与可回收纸箱去向不同。部分轻微污染的纸塑容器可按杭州低值回收指引投放。</dd></div>
+            <div><dt>去向与价值</dt><dd>经收集、分拣和再加工，适宜的材料可重新用于生产。</dd></div>
+          </dl>
+          <a href="#source-low-recycle">低值回收依据</a>
+        </details>
+        <details class="category-card" data-tone="food">
+          <summary><strong>易腐垃圾</strong><small>果皮、菜叶、剩菜剩饭</small></summary>
+          <dl>
+            <div><dt>定义</dt><dd>家庭和餐饮场所产生的可腐解食物及有机废弃物。</dd></div>
+            <div><dt>投放</dt><dd>去掉餐盒、塑料袋和筷子，固体食物残留单独投放。</dd></div>
+            <div><dt>容易分错</dt><dd>鸡蛋壳、鱼骨和大棒骨的去向不同，先看是否适宜进入易腐处理流程。</dd></div>
+            <div><dt>去向与价值</dt><dd>可经厌氧处理、堆肥等工艺利用有机物，实际工艺由收运和处理条件决定。</dd></div>
+          </dl>
+          <a href="#source-zj">物品目录</a> · <a href="#source-regulation">处置方式</a>
+        </details>
+        <details class="category-card" data-tone="hazard">
+          <summary><strong>有害垃圾</strong><small>废荧光灯管、过期药品、含汞电池</small></summary>
+          <dl>
+            <div><dt>定义</dt><dd>可能危害人体健康或自然环境的生活垃圾。</dd></div>
+            <div><dt>投放</dt><dd>送至有害垃圾收集点，药品及包装按点位要求交投，尽量保持灯管完整。</dd></div>
+            <div><dt>容易分错</dt><dd>只有「电池」两个字，仍需核对类型。含汞或可充电电池与普通无汞干电池按各自指引处理。</dd></div>
+            <div><dt>去向与价值</dt><dd>单独收集并无害化处置，属于危险废物的按危险废物管理。</dd></div>
+          </dl>
+          <a href="#source-zj">物品目录</a> · <a href="#source-regulation">处置方式</a>
+        </details>
+        <details class="category-card" data-tone="other">
+          <summary><strong>其他垃圾</strong><small>碎陶瓷、用过的纸巾、一次性口罩</small></summary>
+          <dl>
+            <div><dt>定义</dt><dd>生活垃圾中除可回收物、易腐垃圾和有害垃圾以外的部分。</dd></div>
+            <div><dt>投放</dt><dd>确认没有可单独分出的其他类别，再投往其他垃圾收集容器。</dd></div>
+            <div><dt>容易分错</dt><dd>碎陶瓷和破碎玻璃材质不同，大棒骨也不同于食物中的碎骨或鱼骨。</dd></div>
+            <div><dt>去向与价值</dt><dd>杭州现行条例规定采用焚烧发电等方式资源化利用和无害化处理。</dd></div>
+          </dl>
+          <a href="#source-zj">物品目录</a> · <a href="#source-regulation">处置方式</a>
+        </details>
+      </div>
       <p class="hint">本工具用于教学演示。实际投放请结合材质、污染状态和当地指引。</p>
       <a href="https://hzmm.hangzhou.gov.cn/art/2020/6/10/art_1229702313_1143.html">查看杭州分类指南</a>
       <div class="export needs-js">
@@ -206,13 +234,13 @@
         <p id="export-hint" class="hint">还没有可导出的纠错记录。</p>
       </div>
     </aside>
-    <details class="panel lesson needs-js" id="method-and-data">
+    <details class="panel lesson" id="method-and-data">
       <summary>方法与数据</summary>
       <div class="lesson-body">
         <section class="lesson-block" aria-labelledby="method-title">
           <h2 id="method-title">从物品名称到分类</h2>
           <p>朴素贝叶斯可以用少量已标注的词条统计每类垃圾常见的文字线索，适合在浏览器里快速训练，也便于演示每一步。</p>
-          <p>以「鸡蛋壳」为例，字符 1-gram 切成「鸡」「蛋」「壳」，2-gram 切成「鸡蛋」「蛋壳」。拉普拉斯平滑给未在某一类别中出现的特征留出非零概率。把概率取对数后相加，可以避免长名称上连续相乘导致的数值下溢。</p>
+          <p>以「鸡蛋壳」为例，字符 1-gram 切成「鸡」「蛋」「壳」，2-gram 切成「鸡蛋」「蛋壳」。在给定类别时，模型近似把各特征视为独立。拉普拉斯平滑把每个特征的出现次数加 1，分母加上词表大小，让从未出现的特征也有非零概率。取对数后把类别先验和特征的对数概率相加，可以避免连续相乘导致的数值下溢。</p>
           <dl class="rule-list">
             <div><dt>已见特征不足两个</dt><dd>拦截线索太少的简称、错别字和陌生名称。</dd></div>
             <div><dt>前两类得分差 &lt; 阈值</dt><dd>拦截两类难以区分的输入，阈值越大，自动分类越谨慎。</dd></div>
@@ -220,7 +248,7 @@
             <div><dt>缺少材质或状态</dt><dd>电池、奶茶杯等名称需要补足类型、材质或污染情况。网页查询还可触发容器追问。</dd></div>
           </dl>
         </section>
-        <section class="lesson-block" aria-labelledby="evaluation-title">
+        <section class="lesson-block needs-js" aria-labelledby="evaluation-title">
           <h2 id="evaluation-title">浏览器评估看板</h2>
           <p class="hint">实验只用原始 <code>train</code> 拟合。网页日常查询还使用扩展词条、别名和追问；实验关闭这些增强，用相同的测试集比较字符特征和拒识阈值。</p>
           <p id="evaluation-status" role="status">展开后将读取数据并计算。</p>
@@ -335,6 +363,38 @@
         </section>
       </div>
     </details>
+    <details class="panel lesson" id="sorting-guide">
+      <summary>易混对照与特殊品类</summary>
+      <div class="lesson-body">
+        <section class="lesson-block" aria-labelledby="comparison-title">
+          <h2 id="comparison-title">易混对照</h2>
+          <div class="table-scroll" role="region" aria-label="常见易混物品对照" tabindex="0">
+            <table class="comparison-table">
+              <thead><tr><th scope="col">物品</th><th scope="col">判断依据</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">干净／沾油的塑料袋</th><td>看回收点是否接收该类软塑料。干净或轻微污染的塑料袋按杭州低值回收标识投放；油污较重且无法清理时按当地其他垃圾指引处理。 <a href="#source-low-recycle">依据</a></td></tr>
+                <tr><th scope="row">大骨头／小鱼骨与碎骨</th><td>大棒骨坚硬，列作其他垃圾。小鱼骨、食物碎骨按易腐垃圾目录核对。 <a href="#source-zj">依据</a></td></tr>
+                <tr><th scope="row">奶茶杯／杯内残留</th><td>饮料按现场指引倒空，珍珠等固体食物残留单独投放。杯身按材质和油污程度判断，必要时用页面追问。 <a href="#source-hz">杭州指南</a> · <a href="#source-low-recycle">低值回收</a></td></tr>
+                <tr><th scope="row">外卖餐盒／饭菜与筷子</th><td>把剩饭菜、餐盒和餐具拆开。餐盒倒空后考虑材质和污染程度；可回收且仅有轻微污迹的，按杭州投放点标识交投。 <a href="#source-low-recycle">依据</a></td></tr>
+                <tr><th scope="row">一次性筷子／剩饭菜</th><td>用过的一次性筷子按其他垃圾处理，剩饭菜按易腐垃圾处理。 <a href="#source-zj">依据</a></td></tr>
+                <tr><th scope="row">破碎玻璃／碎陶瓷</th><td>适宜回收的玻璃碎片按点位要求安全交投，尖锐边缘注意防扎。碎陶瓷列入其他垃圾。 <a href="#source-zj">依据</a></td></tr>
+                <tr><th scope="row">过期药品／药品包装</th><td>过期药品和有药物残留的直接包装一并交给有害垃圾点。拆下的干净外层纸盒，按当地药品回收或纸类回收要求核对。 <a href="#source-zj">依据</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="lesson-block" aria-labelledby="special-title">
+          <h2 id="special-title">特殊品类指引</h2>
+          <p>先查看校园后勤、社区或物业公告，再确认现场点位、清运时间和预约方式。具体要求以属地为准。</p>
+          <dl class="rule-list special-list">
+            <div><dt>大件垃圾</dt><dd>沙发、床垫、衣柜先问物业或社区，按公告送至大件专用点，或预约属地提供的上门清运。 <a href="#source-bulky">依据</a></dd></div>
+            <div><dt>装修垃圾</dt><dd>砖块、石膏等按属地要求分类装袋或捆扎，送装修垃圾集置点。需要清运可通过物业或属地渠道委托有资质单位。 <a href="#source-building">依据</a></dd></div>
+            <div><dt>电子废弃物</dt><dd>旧手机、小家电联系专门回收点、正规回收商家或厂商。大件电器上门回收前，先核对是否接收和预约条件。 <a href="#source-zj">依据</a></dd></div>
+            <div><dt>有害垃圾</dt><dd>废荧光灯管、过期药品等交有害垃圾收集点或专门回收渠道。校园点位和开放时间请看后勤公告。 <a href="#source-zj">依据</a></dd></div>
+          </dl>
+        </section>
+      </div>
+    </details>
   </main>
   <footer class="container site-footer">
     <section class="panel quiz needs-js" id="campus-quiz" aria-labelledby="quiz-title" tabindex="-1">
@@ -364,11 +424,19 @@
       <details><summary>外卖盒和奶茶杯怎么查？</summary><p>输入外卖盒或奶茶杯，选择容器材质、油污和残留情况，页面会分别给出容器和残留物的处理建议。</p></details>
       <details><summary>纠错记录保存在哪里？</summary><p>纠错记录保存在当前浏览器，可以导出为 JSON 文件。</p></details>
     </section>
-    <p class="sources hint">
-      适用城市 杭州 · 最近更新 <time datetime="2026-12-11">2026 年 12 月 11 日</time> ·
-      数据来源 <a href="https://hzmm.hangzhou.gov.cn/art/2020/6/10/art_1229702313_1143.html">杭州生活垃圾分类指南（2020）</a>、
-      <a href="https://ori.hangzhou.com.cn/ornews/content/2026-08/18/content_9283362.htm">杭州低值回收说明（2026）</a>
-    </p>
+    <section class="panel sources" id="data-sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">数据来源与更新</h2>
+      <p class="hint">适用城市 杭州 · 最近更新 <time datetime="2026-12-11">2026 年 12 月 11 日</time>。分类样本和每日知识为教学整理，训练和评估划分见数据文件。以下六条外链于同日实测返回 HTTP 200。</p>
+      <ul class="source-list">
+        <li id="source-hz"><a href="https://hzmm.hangzhou.gov.cn/art/2020/6/10/art_1229702313_1143.html">杭州生活垃圾分类指南解读（2020）</a></li>
+        <li id="source-zj"><a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3112/site/attach/0/de09aac87e6b42d587d0a3e176c25d0c.pdf">浙江省生活垃圾分类指导目录（PDF）</a></li>
+        <li id="source-low-recycle"><a href="https://ori.hangzhou.com.cn/ornews/content/2026-08/18/content_9283362.htm">杭州低值回收新规解读（2026）</a></li>
+        <li id="source-regulation"><a href="https://hznews.hangzhou.com.cn/xinzheng/tongzhi/content/2026-07/01/content_9247731.htm">杭州市生活垃圾管理条例修订决定（2026）</a></li>
+        <li id="source-bulky"><a href="https://hznews.hangzhou.com.cn/chengshi/content/2026-11/27/content_9377398.htm">杭州大件垃圾收运说明（2026）</a></li>
+        <li id="source-building"><a href="https://hzdaily.hangzhou.com.cn/hzrb/2025/04/24/article_detail_1_20250424A041.html">杭州市建筑垃圾管理条例（2025）</a></li>
+      </ul>
+      <p class="hint">本工具用于教学演示。实际投放请结合材质、污染状态和当地指引。</p>
+    </section>
   </footer>
   <script>
     (() => {
@@ -388,7 +456,7 @@
       function loadGames() {
         if (!games.open || gamesLoading) return;
         gamesLoading = true;
-        load("./games.mjs").catch(() => {
+        load("./games.mjs?v=2").catch(() => {
           document.querySelector("#games-status").textContent = "玩法暂不可用，可合上再展开重试。";
           gamesLoading = false;
         });
@@ -397,10 +465,9 @@
       document.querySelector(".hero-challenge").addEventListener("click", () => { games.open = true; });
       if (location.hash === "#learning-games") games.open = true;
       load("./quiz.mjs").catch(() => {
-        document.querySelector(".hero-challenge").hidden = true;
         document.querySelector("#campus-quiz").hidden = true;
       });
-      load("./evaluation.mjs").catch(() => {
+      load("./evaluation.mjs?v=2").catch(() => {
         document.querySelector("#evaluation-status").textContent = "评估看板暂不可用，请刷新页面重试。";
       });
       Promise.all(runtime.map(load)).then(() => load("./app.mjs?v=5")).catch(() => {

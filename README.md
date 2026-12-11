@@ -14,6 +14,7 @@
 - 首页下方的「校园分类小挑战」提供四道题，包含即时解析和本轮成绩。
 - 展开「方法与数据」可在浏览器里重算原始四个划分的准确率和拒识结果，查看 SVG 图表并导出包含矩阵、阈值扫描和消融对比的 JSON。
 - 「分类练习室」聚合十题闯关、拖拽分桶、随机题、错题本和今日小知识。选择不限时可取消倒计时。成绩和错题保存在当前浏览器，支持下载成绩 PNG 或导出错题 JSON。
+- 展开「分类速查」的四张知识卡，可查看投放要求、易错点与处理去向。易混对照和特殊品类指引列在主查询区下方，来源与最近核验日期在页脚。
 
 网页使用原生 HTML、CSS 和 JavaScript，查询内容与纠错均在浏览器本地处理。
 
@@ -59,4 +60,4 @@ python desktop/waste_app.pyw
 
 ## 数据口径与适用场景
 
-样本是按杭州四分类口径编写的教学数据。大件规则覆盖少量常见名称。实际投放请以物品材质、污染状态和当地投放点指引为准。[杭州市政府网站刊载的分类指南解读](https://hzmm.hangzhou.gov.cn/art/2020/6/10/art_1229702313_1143.html) · [浙江省生活垃圾分类指导目录](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3672/site/attach/0/cecf619035414127944ba5405d711695.pdf)
+样本是按杭州四分类口径编写的教学数据。大件规则覆盖少量常见名称。实际投放请以物品材质、污染状态和当地投放点指引为准。[杭州市政府网站刊载的分类指南解读](https://hzmm.hangzhou.gov.cn/art/2020/6/10/art_1229702313_1143.html) · [浙江省生活垃圾分类指导目录](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3112/site/attach/0/de09aac87e6b42d587d0a3e176c25d0c.pdf)
