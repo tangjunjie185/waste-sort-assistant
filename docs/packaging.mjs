@@ -1,3 +1,5 @@
+// Self-register so the same rules can run as ESM and when opened from disk.
+(() => {
 const TAKEOUT_BOX = /外卖(?:硬塑料|塑料|纸质?|泡沫)?(?:餐盒|饭盒|盒(?!饭))|打包(?:餐盒|饭盒|盒)|一次性(?:饭盒|餐盒)/u;
 const TEA_CUP = /奶茶(?:塑料|纸质|纸)?杯/u;
 
@@ -12,7 +14,7 @@ const RESIDUE_STEPS = {
   cup: "先倒空饮料，珍珠、果肉等固体配料分到易腐垃圾。剩余饮料按投放点指引处理。",
 };
 
-export function packagingKind(name) {
+function packagingKind(name) {
   const box = TAKEOUT_BOX.test(name);
   const cup = TEA_CUP.test(name);
   if (box && cup) return "multiple";
@@ -48,7 +50,7 @@ function containerAdvice(material, grease) {
   };
 }
 
-export function packagingAdvice(kind, { material, grease, residue }) {
+function packagingAdvice(kind, { material, grease, residue }) {
   const advice = containerAdvice(material, grease);
   if (residue === "yes") {
     return {
@@ -59,3 +61,5 @@ export function packagingAdvice(kind, { material, grease, residue }) {
   }
   return advice;
 }
+(globalThis.WasteSort ??= {}).packaging = { packagingKind, packagingAdvice };
+})();

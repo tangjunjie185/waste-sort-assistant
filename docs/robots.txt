@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tangjunjie185.github.io/waste-sort-assistant/sitemap.xml

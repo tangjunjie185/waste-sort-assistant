@@ -3,52 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="输入废弃物名称，查看按杭州生活垃圾四分类给出的建议。">
+  <meta name="description" content="查询杭州常见生活垃圾的投放建议，支持物品别名、外卖盒和奶茶杯追问，以及四类匹配度。">
   <meta name="theme-color" content="#123f34">
-  <title>生活垃圾分类助手</title>
-  <link rel="stylesheet" href="./styles.css?v=2">
-  <link rel="icon" href="data:,">
-  <script type="module" src="./app.mjs?v=2"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="杭州生活垃圾分类助手">
+  <meta property="og:description" content="输入物品名称，查看杭州生活垃圾分类和投放建议。">
+  <meta property="og:url" content="https://tangjunjie185.github.io/waste-sort-assistant/">
+  <meta property="og:image" content="https://tangjunjie185.github.io/waste-sort-assistant/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="杭州生活垃圾分类助手查询页面">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://tangjunjie185.github.io/waste-sort-assistant/">
+  <title>杭州生活垃圾分类助手</title>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <script>
+    if (location.protocol !== "file:") {
+      const preload = document.createElement("link");
+      preload.rel = "preload";
+      preload.as = "fetch";
+      preload.crossOrigin = "anonymous";
+      preload.href = "./data/waste_data.tsv";
+      document.head.append(preload);
+    }
+  </script>
+  <noscript><style>.needs-js { display: none !important; }</style></noscript>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "“建议核对”是什么意思？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "名称可能缺少材质、类型或污染状态。补充这些信息后再查，并以当地投放点指引为准。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "外卖盒和奶茶杯怎么查？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "输入外卖盒或奶茶杯，选择容器材质、油污和残留情况，页面会分别给出容器和残留物的处理建议。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "纠错记录保存在哪里？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "纠错记录保存在当前浏览器，可以导出为 JSON 文件。"
+          }
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳至主内容</a>
   <header class="hero">
     <div class="container">
       <p class="scope">杭州生活垃圾四分类</p>
-      <h1>生活垃圾分类助手</h1>
-      <p class="intro">输入废弃物名称，查看分类建议和模型依据。</p>
+      <h1>杭州生活垃圾分类助手</h1>
+      <p class="intro">输入废弃物名称，查看分类、匹配度和投放建议。</p>
     </div>
   </header>
 
-  <main class="container layout">
+  <main class="container layout" id="main-content" tabindex="-1">
     <section class="panel tool" aria-labelledby="form-title">
       <h2 id="form-title">查询分类</h2>
-      <form id="classifier-form" novalidate>
+      <noscript>
+        <p>请启用 JavaScript 使用查询。下方仍可查看杭州四分类速查和常见问题。</p>
+      </noscript>
+      <form id="classifier-form" class="needs-js" novalidate>
         <label for="item-name">废弃物名称</label>
         <div class="controls">
           <input id="item-name" name="item" type="text" placeholder="例如：空汽水易拉罐"
-                 autocomplete="off" spellcheck="false" aria-describedby="input-hint">
-          <button id="classify" class="primary" type="submit" disabled>开始分类</button>
-          <button id="clear" class="secondary" type="button">清空</button>
+                 maxlength="40" autocomplete="off" spellcheck="false" readonly aria-disabled="true"
+                 aria-describedby="input-hint availability">
+          <button id="classify" class="primary" type="submit" aria-disabled="true" aria-describedby="availability">查询</button>
+          <button id="clear" class="secondary" type="button" aria-disabled="true" aria-describedby="availability">清空</button>
         </div>
         <p class="hint" id="input-hint">最多 40 个字或数字，可以写上材质或污染状态。</p>
+        <p class="hint" id="availability">正在准备分类数据，查询暂不可用。</p>
       </form>
 
-      <div class="examples" aria-label="可点击的查询示例">
+      <div class="examples needs-js" role="group" aria-label="查询示例">
         <span>试试</span>
-        <button type="button" class="example" disabled>空汽水易拉罐</button>
-        <button type="button" class="example" disabled>苹果果皮</button>
-        <button type="button" class="example" disabled>废旧荧光灯管</button>
-        <button type="button" class="example" disabled>碎陶瓷花盆</button>
-        <button type="button" class="example" disabled>外卖盒</button>
-        <button type="button" class="example" disabled>奶茶杯</button>
+        <button type="button" class="example" aria-disabled="true" aria-describedby="availability">空汽水易拉罐</button>
+        <button type="button" class="example" aria-disabled="true" aria-describedby="availability">苹果果皮</button>
+        <button type="button" class="example" aria-disabled="true" aria-describedby="availability">废旧荧光灯管</button>
+        <button type="button" class="example" aria-disabled="true" aria-describedby="availability">碎陶瓷花盆</button>
+        <button type="button" class="example" aria-disabled="true" aria-describedby="availability">外卖盒</button>
+        <button type="button" class="example" aria-disabled="true" aria-describedby="availability">奶茶杯</button>
       </div>
 
-      <section class="result" id="result" aria-labelledby="result-title" data-state="waiting">
-        <h2 id="result-title">分类结果</h2>
+      <section class="result needs-js" id="result" aria-labelledby="result-title" aria-busy="true" data-state="loading">
         <div role="status" aria-live="polite" aria-atomic="true">
+          <h2 id="result-title">分类结果</h2>
           <p class="outcome" id="outcome">正在加载</p>
           <p class="detail" id="detail">正在读取分类数据。</p>
         </div>
+        <div class="skeleton" id="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+        <button class="secondary retry" id="retry" type="button" hidden>重试</button>
         <form id="packaging-form" class="packaging" aria-labelledby="packaging-title" hidden>
           <h3 id="packaging-title">容器投放查询</h3>
           <div class="packaging-questions">
@@ -88,16 +149,31 @@
           </div>
         </form>
         <div id="explanation" hidden>
-          <dl class="scores" aria-label="各类别相对得分">
-            <div data-tone="recycle"><dt>可回收物</dt><dd data-score="可回收物"></dd></div>
-            <div data-tone="food"><dt>易腐垃圾</dt><dd data-score="易腐垃圾"></dd></div>
-            <div data-tone="hazard"><dt>有害垃圾</dt><dd data-score="有害垃圾"></dd></div>
-            <div data-tone="other"><dt>其他垃圾</dt><dd data-score="其他垃圾"></dd></div>
+          <h3 class="match-title">四类匹配度</h3>
+          <dl class="scores">
+            <div data-tone="recycle"><dt>可回收物</dt><dd><span data-score="可回收物"></span><span class="track" aria-hidden="true"><span></span></span></dd></div>
+            <div data-tone="food"><dt>易腐垃圾</dt><dd><span data-score="易腐垃圾"></span><span class="track" aria-hidden="true"><span></span></span></dd></div>
+            <div data-tone="hazard"><dt>有害垃圾</dt><dd><span data-score="有害垃圾"></span><span class="track" aria-hidden="true"><span></span></span></dd></div>
+            <div data-tone="other"><dt>其他垃圾</dt><dd><span data-score="其他垃圾"></span><span class="track" aria-hidden="true"><span></span></span></dd></div>
           </dl>
-          <p class="hint">得分与最高分相比，0.00 表示并列或单独排名第一。</p>
-          <p class="evidence"><strong>支持特征</strong> <span id="evidence"></span></p>
+          <p class="hint">百分比表示当前文字与四类样本的相对匹配程度。</p>
         </div>
-        <noscript><p class="detail">请启用 JavaScript 后刷新页面。</p></noscript>
+        <div id="suggestions" class="suggestions" hidden>
+          <h3>你是不是想找</h3>
+          <ul id="similar-items"></ul>
+        </div>
+        <div class="correction" id="correction" hidden>
+          <button type="button" class="secondary" id="report-error" aria-expanded="false" aria-controls="correction-form">分错了</button>
+          <form id="correction-form" hidden>
+            <label for="correct-category">你认为正确的分类</label>
+            <select id="correct-category" required>
+              <option value="">请选择</option>
+              <option>可回收物</option><option>易腐垃圾</option><option>有害垃圾</option><option>其他垃圾</option>
+            </select>
+            <button class="primary" type="submit">保存纠错</button>
+          </form>
+          <p class="hint" id="correction-status" role="status"></p>
+        </div>
       </section>
     </section>
 
@@ -119,7 +195,49 @@
       </dl>
       <p class="hint">本工具用于教学演示。实际投放请结合材质、污染状态和当地指引。</p>
       <a href="https://hzmm.hangzhou.gov.cn/art/2020/6/10/art_1229702313_1143.html">查看杭州分类指南</a>
+      <div class="export needs-js">
+        <button id="export-corrections" type="button" class="secondary" aria-disabled="true" aria-describedby="export-hint">导出纠错 JSON</button>
+        <p id="export-hint" class="hint">还没有可导出的纠错记录。</p>
+      </div>
     </aside>
   </main>
+  <footer class="container site-footer">
+    <section class="panel faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details><summary>“建议核对”是什么意思？</summary><p>名称可能缺少材质、类型或污染状态。补充这些信息后再查，并以当地投放点指引为准。</p></details>
+      <details><summary>外卖盒和奶茶杯怎么查？</summary><p>输入外卖盒或奶茶杯，选择容器材质、油污和残留情况，页面会分别给出容器和残留物的处理建议。</p></details>
+      <details><summary>纠错记录保存在哪里？</summary><p>纠错记录保存在当前浏览器，可以导出为 JSON 文件。</p></details>
+    </section>
+    <p class="sources hint">
+      适用城市 杭州 · 最近更新 <time datetime="2026-12-11">2026 年 12 月 11 日</time> ·
+      数据来源 <a href="https://hzmm.hangzhou.gov.cn/art/2020/6/10/art_1229702313_1143.html">杭州生活垃圾分类指南（2020）</a>、
+      <a href="https://ori.hangzhou.com.cn/ornews/content/2026-08/18/content_9283362.htm">杭州低值回收说明（2026）</a>
+    </p>
+  </footer>
+  <script>
+    (() => {
+      const runtime = ["./classifier.mjs?v=3", "./packaging.mjs?v=3"];
+      const offline = location.protocol === "file:";
+      const classic = (src) => new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.append(script);
+      });
+      const load = offline ? classic : (src) => import(src);
+      if (offline) runtime.push("./data/file-data.js");
+      Promise.all(runtime.map(load)).then(() => load("./app.mjs?v=3")).catch(() => {
+        document.querySelector("#result").setAttribute("aria-busy", "false");
+        document.querySelector("#outcome").textContent = "暂时无法加载";
+        document.querySelector("#detail").textContent = "请点击重试。";
+        document.querySelector("#availability").textContent = "查询暂不可用，请在结果区重试。";
+        document.querySelector("#skeleton").hidden = true;
+        const retry = document.querySelector("#retry");
+        retry.hidden = false;
+        retry.addEventListener("click", () => location.reload());
+      });
+    })();
+  </script>
 </body>
 </html>
